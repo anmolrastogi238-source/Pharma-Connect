@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { ShieldCheck, Truck, Stethoscope, Building2, Phone, Mail, MapPin, CheckCircle2, ArrowRight, X, ChevronRight } from "lucide-react";
+import { ShieldCheck, Truck, Stethoscope, Building2, Phone, Mail, MapPin, CheckCircle2, ArrowRight, X, ChevronRight, Menu } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -62,6 +62,7 @@ const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_DEFAULT_MS
 
 export default function Home() {
   const [waTooltipOpen, setWaTooltipOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -114,7 +115,7 @@ export default function Home() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.85, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="bg-white rounded-2xl shadow-2xl border border-border p-5 w-72"
+              className="bg-white rounded-2xl shadow-2xl border border-border p-5 w-[calc(100vw-3rem)] max-w-[288px]"
             >
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
@@ -160,20 +161,21 @@ export default function Home() {
       </div>
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-border">
-        <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+        <div className="container mx-auto px-4 h-16 md:h-20 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-[#16A34A] rounded-lg flex items-center justify-center">
-              <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
+            <div className="w-9 h-9 md:w-10 md:h-10 bg-[#16A34A] rounded-lg flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 44 44" fill="none">
                 <ellipse cx="16" cy="22" rx="10" ry="10" fill="white" />
                 <ellipse cx="28" cy="22" rx="10" ry="10" fill="white" opacity="0.55" />
                 <line x1="22" y1="12" x2="22" y2="32" stroke="#16A34A" strokeWidth="2.5" />
               </svg>
             </div>
-            <div className="font-bold text-xl tracking-tight text-primary flex items-center gap-1">
+            <div className="font-bold text-lg md:text-xl tracking-tight text-primary flex items-center gap-1">
               <span>Rastogi Medical</span>
               <span className="text-[#16A34A]">Agency</span>
             </div>
           </div>
+          {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8 font-medium text-sm text-foreground/80">
             <a href="#about" className="hover:text-primary transition-colors">About Us</a>
             <a href="#products" className="hover:text-primary transition-colors">Products</a>
@@ -182,38 +184,66 @@ export default function Home() {
               <Button data-testid="button-nav-contact">Partner With Us</Button>
             </a>
           </div>
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden p-2 rounded-lg hover:bg-muted transition-colors text-foreground"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
+        {/* Mobile dropdown menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22 }}
+              className="md:hidden overflow-hidden bg-white border-t border-border"
+            >
+              <div className="container mx-auto px-4 py-4 flex flex-col gap-3 font-medium text-sm text-foreground/80">
+                <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-primary transition-colors">About Us</a>
+                <a href="#products" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-primary transition-colors">Products</a>
+                <a href="#compliance" onClick={() => setMobileMenuOpen(false)} className="py-2 hover:text-primary transition-colors">Compliance</a>
+                <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
+                  <Button className="w-full" data-testid="button-nav-contact-mobile">Partner With Us</Button>
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 md:pt-40 md:pb-32 px-4 relative">
+      <section className="pt-24 pb-16 md:pt-40 md:pb-32 px-4 relative">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-background to-background"></div>
-        <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div className="container mx-auto grid md:grid-cols-2 gap-10 md:gap-12 items-center">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
-            className="max-w-2xl"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-semibold text-xs md:text-sm mb-5 md:mb-6">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
               Serving Gonda Jurisdiction — Open to Scale
             </div>
-            <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1] mb-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1] mb-4">
               Ensuring the <span className="text-primary">Continuity</span> of Care.
             </h1>
-            <p className="text-xl font-semibold text-[#16A34A] mb-4">Your Trusted Pharmaceutical Partner</p>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
+            <p className="text-base md:text-xl font-semibold text-[#16A34A] mb-3 md:mb-4">Your Trusted Pharmaceutical Partner</p>
+            <p className="text-base md:text-lg lg:text-xl text-muted-foreground mb-7 md:mb-8 leading-relaxed">
               Rastogi Medical Agency is Gonda's trusted pharmaceutical distributor with over 42 years of service. We bridge the gap between world-class manufacturers and frontline healthcare providers with precision, compliance, and reliability.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="h-14 px-8 text-base shadow-lg shadow-primary/25" asChild>
-                <a href="#contact" data-testid="link-hero-contact">Request a Supply Quote <ArrowRight className="ml-2 w-5 h-5" /></a>
+            <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
+              <Button size="lg" className="h-12 md:h-14 px-6 md:px-8 text-sm md:text-base shadow-lg shadow-primary/25" asChild>
+                <a href="#contact" data-testid="link-hero-contact">Request a Supply Quote <ArrowRight className="ml-2 w-4 h-4 md:w-5 md:h-5" /></a>
               </Button>
-              <Button size="lg" variant="outline" className="h-14 px-8 text-base border-primary/20 hover:bg-primary/5" asChild>
+              <Button size="lg" variant="outline" className="h-12 md:h-14 px-6 md:px-8 text-sm md:text-base border-primary/20 hover:bg-primary/5" asChild>
                 <a href="#products" data-testid="link-hero-products">Explore Catalog</a>
               </Button>
             </div>
@@ -222,7 +252,7 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative h-[400px] md:h-[600px] rounded-3xl overflow-hidden shadow-2xl"
+            className="relative h-[280px] sm:h-[380px] md:h-[520px] lg:h-[600px] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl"
           >
             <img 
               src="/images/warehouse.jpg" 
@@ -246,13 +276,13 @@ export default function Home() {
       </section>
 
       {/* Stats/Trust Section */}
-      <section className="py-20 bg-primary text-primary-foreground">
+      <section className="py-12 md:py-20 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4">
           <motion.div 
             variants={staggerContainer}
             initial="initial"
             whileInView="whileInView"
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/10"
+            className="grid grid-cols-2 md:grid-cols-4 gap-y-8 md:gap-8 md:divide-x divide-white/10"
           >
             {[
               { value: "42+", label: "Years of Trust" },
@@ -260,9 +290,9 @@ export default function Home() {
               { value: "100+", label: "Active Clients" },
               { value: "100%", label: "Compliance Rate" },
             ].map((stat, i) => (
-              <motion.div key={i} variants={staggerItem} className="text-center px-4">
-                <div className="text-4xl md:text-5xl font-extrabold mb-2">{stat.value}</div>
-                <div className="text-primary-foreground/80 font-medium">{stat.label}</div>
+              <motion.div key={i} variants={staggerItem} className="text-center px-2 md:px-4">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-1 md:mb-2">{stat.value}</div>
+                <div className="text-primary-foreground/80 font-medium text-sm md:text-base">{stat.label}</div>
               </motion.div>
             ))}
           </motion.div>
@@ -270,11 +300,11 @@ export default function Home() {
       </section>
 
       {/* Product Categories */}
-      <section id="products" className="py-24 px-4 bg-muted/30">
+      <section id="products" className="py-16 md:py-24 px-4 bg-muted/30">
         <div className="container mx-auto">
-          <motion.div {...fadeIn} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Comprehensive Healthcare Supply</h2>
-            <p className="text-lg text-muted-foreground">From vital life-saving ethical medicines to everyday surgical consumables, we maintain a robust inventory to ensure you never run out of what matters.</p>
+          <motion.div {...fadeIn} className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 md:mb-4">Comprehensive Healthcare Supply</h2>
+            <p className="text-base md:text-lg text-muted-foreground">From vital life-saving ethical medicines to everyday surgical consumables, we maintain a robust inventory to ensure you never run out of what matters.</p>
           </motion.div>
 
           <motion.div 
@@ -396,34 +426,34 @@ export default function Home() {
       </section>
 
       {/* WhatsApp Quick Order Banner */}
-      <section className="py-16 px-4 bg-[#075E54]">
+      <section className="py-12 md:py-16 px-4 bg-[#075E54]">
         <div className="container mx-auto">
           <motion.div
             {...fadeIn}
-            className="flex flex-col md:flex-row items-center justify-between gap-8"
+            className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8"
           >
-            <div className="flex items-center gap-6">
-              <div className="bg-[#25D366] rounded-2xl p-5 shadow-lg shrink-0">
-                <SiWhatsapp className="w-10 h-10 text-white" />
+            <div className="flex items-start sm:items-center gap-4 md:gap-6">
+              <div className="bg-[#25D366] rounded-2xl p-4 md:p-5 shadow-lg shrink-0">
+                <SiWhatsapp className="w-8 h-8 md:w-10 md:h-10 text-white" />
               </div>
               <div className="text-white">
-                <h3 className="text-2xl font-bold mb-1">Place Orders Instantly on WhatsApp</h3>
-                <p className="text-white/75 leading-relaxed max-w-lg">
+                <h3 className="text-lg md:text-2xl font-bold mb-1">Place Orders Instantly on WhatsApp</h3>
+                <p className="text-white/75 leading-relaxed text-sm md:text-base max-w-lg">
                   No forms. No waiting. Just message us your requirements — medicines, surgical supplies, bulk orders — and our team confirms within minutes.
                 </p>
               </div>
             </div>
-            <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+            <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full md:w-auto">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="link-wa-banner"
-                className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold py-4 px-8 rounded-2xl transition-colors text-base shadow-lg"
+                className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold py-3 md:py-4 px-6 md:px-8 rounded-2xl transition-colors text-sm md:text-base shadow-lg"
               >
-                <SiWhatsapp className="w-6 h-6" />
+                <SiWhatsapp className="w-5 h-5 md:w-6 md:h-6" />
                 Order on WhatsApp
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
               </a>
               <div className="flex items-center gap-3 text-white/70 text-sm">
                 <div className="flex -space-x-2">
@@ -441,7 +471,7 @@ export default function Home() {
             variants={staggerContainer}
             initial="initial"
             whileInView="whileInView"
-            className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 pt-12 border-t border-white/10"
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-10 md:mt-12 pt-10 md:pt-12 border-t border-white/10"
           >
             {[
               { step: "1", label: "Message Us", desc: "Send your product list or requirements" },
@@ -460,12 +490,12 @@ export default function Home() {
       </section>
 
       {/* Compliance & Certifications */}
-      <section id="compliance" className="py-24 px-4 bg-white border-y border-border">
+      <section id="compliance" className="py-16 md:py-24 px-4 bg-white border-y border-border">
         <div className="container mx-auto">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <motion.div {...fadeIn}>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Uncompromising Quality & Compliance</h2>
-              <p className="text-lg text-muted-foreground mb-8">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 md:mb-6">Uncompromising Quality & Compliance</h2>
+              <p className="text-base md:text-lg text-muted-foreground mb-6 md:mb-8">
                 In healthcare, there is no room for error. We operate under strict regulatory guidelines, maintaining perfect temperature control, batch tracking, and authentic sourcing.
               </p>
               <ul className="space-y-4">
@@ -517,11 +547,11 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-24 px-4 bg-muted/30 relative">
+      <section id="contact" className="py-16 md:py-24 px-4 bg-muted/30 relative">
         <div className="container mx-auto max-w-6xl">
-          <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-border grid lg:grid-cols-5">
+          <div className="bg-white rounded-2xl md:rounded-3xl shadow-xl overflow-hidden border border-border grid lg:grid-cols-5">
             {/* Contact Info */}
-            <div className="bg-primary p-10 text-primary-foreground lg:col-span-2 flex flex-col justify-between">
+            <div className="bg-primary p-6 md:p-10 text-primary-foreground lg:col-span-2 flex flex-col justify-between">
               <div>
                 <h3 className="text-2xl font-bold mb-2">Get in Touch</h3>
                 <p className="text-primary-foreground/80 mb-8">
@@ -575,7 +605,7 @@ export default function Home() {
             </div>
 
             {/* Contact Form */}
-            <div className="p-10 lg:col-span-3">
+            <div className="p-6 md:p-10 lg:col-span-3">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6">
@@ -688,10 +718,10 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-foreground text-foreground-foreground py-12 px-4">
+      <footer className="bg-foreground text-foreground-foreground py-10 md:py-12 px-4">
         <div className="container mx-auto">
-          <div className="grid md:grid-cols-4 gap-8 mb-8 border-b border-white/10 pb-8 text-white/80">
-            <div className="col-span-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-8 border-b border-white/10 pb-8 text-white/80">
+            <div className="sm:col-span-2">
               <div className="flex items-center gap-2 mb-4 text-white">
                 <div className="w-9 h-9 bg-[#16A34A] rounded-lg flex items-center justify-center">
                   <svg width="22" height="22" viewBox="0 0 44 44" fill="none">
