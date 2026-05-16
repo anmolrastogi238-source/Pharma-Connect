@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
-import { Link } from "wouter";
-import { ShieldCheck, Truck, Stethoscope, Building2, Phone, Mail, MapPin, CheckCircle2, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { ShieldCheck, Truck, Stethoscope, Building2, Phone, Mail, MapPin, CheckCircle2, ArrowRight, MessageCircle, X, ChevronRight } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,7 +30,15 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
+const WHATSAPP_NUMBER = "919876543210";
+const WHATSAPP_DEFAULT_MSG = encodeURIComponent(
+  "Hello Rastogi Medical Agency,\n\nI would like to place an order / enquire about your products.\n\nName:\nOrganization:\nProduct Required:\nQuantity:"
+);
+const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_DEFAULT_MSG}`;
+
 export default function Home() {
+  const [waTooltipOpen, setWaTooltipOpen] = useState(false);
+
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
@@ -71,6 +80,60 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background font-sans overflow-x-hidden">
+
+      {/* Floating WhatsApp Button */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        <AnimatePresence>
+          {waTooltipOpen && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.85, y: 10 }}
+              transition={{ duration: 0.2 }}
+              className="bg-white rounded-2xl shadow-2xl border border-border p-5 w-72"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <SiWhatsapp className="text-[#25D366] w-6 h-6" />
+                  <span className="font-bold text-foreground text-sm">Order via WhatsApp</span>
+                </div>
+                <button
+                  onClick={() => setWaTooltipOpen(false)}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="button-wa-close"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                Send us your order requirements directly on WhatsApp. Our team responds within minutes.
+              </p>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="link-wa-chat"
+                className="flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold py-3 px-4 rounded-xl transition-colors text-sm"
+              >
+                <SiWhatsapp className="w-5 h-5" />
+                Start WhatsApp Chat
+              </a>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <motion.button
+          onClick={() => setWaTooltipOpen((v) => !v)}
+          data-testid="button-wa-float"
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.95 }}
+          className="w-16 h-16 rounded-full bg-[#25D366] shadow-xl flex items-center justify-center text-white relative"
+          aria-label="Order via WhatsApp"
+        >
+          <SiWhatsapp className="w-8 h-8" />
+          <span className="absolute top-1 right-1 w-3 h-3 bg-green-300 rounded-full border-2 border-white animate-pulse" />
+        </motion.button>
+      </div>
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-border">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
@@ -236,6 +299,70 @@ export default function Home() {
         </div>
       </section>
 
+      {/* WhatsApp Quick Order Banner */}
+      <section className="py-16 px-4 bg-[#075E54]">
+        <div className="container mx-auto">
+          <motion.div
+            {...fadeIn}
+            className="flex flex-col md:flex-row items-center justify-between gap-8"
+          >
+            <div className="flex items-center gap-6">
+              <div className="bg-[#25D366] rounded-2xl p-5 shadow-lg shrink-0">
+                <SiWhatsapp className="w-10 h-10 text-white" />
+              </div>
+              <div className="text-white">
+                <h3 className="text-2xl font-bold mb-1">Place Orders Instantly on WhatsApp</h3>
+                <p className="text-white/75 leading-relaxed max-w-lg">
+                  No forms. No waiting. Just message us your requirements — medicines, surgical supplies, bulk orders — and our team confirms within minutes.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="link-wa-banner"
+                className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold py-4 px-8 rounded-2xl transition-colors text-base shadow-lg"
+              >
+                <SiWhatsapp className="w-6 h-6" />
+                Order on WhatsApp
+                <ChevronRight className="w-5 h-5" />
+              </a>
+              <div className="flex items-center gap-3 text-white/70 text-sm">
+                <div className="flex -space-x-2">
+                  {["H", "P", "C"].map((l, i) => (
+                    <div key={i} className="w-8 h-8 rounded-full bg-white/20 border-2 border-[#075E54] flex items-center justify-center text-white text-xs font-bold">{l}</div>
+                  ))}
+                </div>
+                <span>500+ partners ordering daily</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* How it works */}
+          <motion.div
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="whileInView"
+            className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 pt-12 border-t border-white/10"
+          >
+            {[
+              { step: "1", label: "Message Us", desc: "Send your product list or requirements" },
+              { step: "2", label: "Get a Quote", desc: "We reply with pricing in minutes" },
+              { step: "3", label: "Confirm Order", desc: "Approve and confirm your order" },
+              { step: "4", label: "Swift Delivery", desc: "Dispatched to your facility next day" },
+            ].map((s, i) => (
+              <motion.div key={i} variants={staggerItem} className="text-center">
+                <div className="w-10 h-10 rounded-full bg-[#25D366] text-white font-extrabold text-lg flex items-center justify-center mx-auto mb-3 shadow-md">{s.step}</div>
+                <div className="text-white font-semibold mb-1">{s.label}</div>
+                <div className="text-white/60 text-sm">{s.desc}</div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       {/* Compliance & Certifications */}
       <section id="compliance" className="py-24 px-4 bg-white border-y border-border">
         <div className="container mx-auto">
@@ -328,6 +455,23 @@ export default function Home() {
                     <div>
                       <div className="font-semibold">Email</div>
                       <div className="text-primary-foreground/80 text-sm">procurement@rastogimedical.in</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <SiWhatsapp className="w-6 h-6 text-[#25D366] shrink-0 mt-1" />
+                    <div>
+                      <div className="font-semibold">WhatsApp Orders</div>
+                      <div className="text-primary-foreground/80 text-sm mb-2">+91 98765 43210</div>
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-testid="link-wa-contact"
+                        className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white text-xs font-semibold py-2 px-4 rounded-lg transition-colors"
+                      >
+                        <SiWhatsapp className="w-4 h-4" />
+                        Chat &amp; Order Now
+                      </a>
                     </div>
                   </div>
                 </div>
