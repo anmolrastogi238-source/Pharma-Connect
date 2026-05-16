@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { ShieldCheck, Truck, Stethoscope, Building2, Phone, Mail, MapPin, CheckCircle2, ArrowRight, MessageCircle, X, ChevronRight } from "lucide-react";
+import { ShieldCheck, Truck, Stethoscope, Building2, Phone, Mail, MapPin, CheckCircle2, ArrowRight, X, ChevronRight } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,30 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { toast } from "sonner";
+
+function BrandTile({ brand }: { brand: { name: string; domain: string; color: string } }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  return (
+    <div className="flex-shrink-0 bg-white border border-border rounded-xl px-6 py-4 flex items-center gap-3 shadow-sm hover:shadow-md transition-shadow min-w-[180px]">
+      {!imgFailed ? (
+        <img
+          src={`https://logo.clearbit.com/${brand.domain}`}
+          alt={brand.name}
+          className="h-8 w-auto max-w-[80px] object-contain"
+          onError={() => setImgFailed(true)}
+        />
+      ) : (
+        <div
+          className="h-8 w-8 rounded-md flex items-center justify-center text-white text-xs font-extrabold shrink-0"
+          style={{ background: brand.color }}
+        >
+          {brand.name.slice(0, 2).toUpperCase()}
+        </div>
+      )}
+      <span className="text-sm font-semibold text-foreground whitespace-nowrap">{brand.name}</span>
+    </div>
+  );
+}
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -141,7 +165,7 @@ export default function Home() {
             <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
               <ShieldCheck className="text-white w-6 h-6" />
             </div>
-            <div className="font-bold text-xl tracking-tight text-primary">Rastogi Medical</div>
+            <div className="font-bold text-xl tracking-tight text-primary">Rastogi Medical Agency</div>
           </div>
           <div className="hidden md:flex items-center gap-8 font-medium text-sm text-foreground/80">
             <a href="#about" className="hover:text-primary transition-colors">About Us</a>
@@ -299,6 +323,70 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Brand Partners — Marquee */}
+      <section className="py-16 px-4 bg-white border-y border-border overflow-hidden">
+        <div className="container mx-auto mb-8 text-center">
+          <motion.p {...fadeIn} className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            Authorised Distributor For
+          </motion.p>
+          <motion.h2 {...fadeIn} className="text-2xl font-bold mt-1 text-foreground">
+            India's Most Trusted Pharmaceutical Brands
+          </motion.h2>
+        </div>
+
+        {/* Scrolling marquee row 1 */}
+        <div className="relative w-full overflow-hidden">
+          <div className="flex animate-marquee gap-8 w-max">
+            {[
+              { name: "Mankind Pharma", domain: "mankindpharma.com", color: "#E11D48" },
+              { name: "Macleods", domain: "macleodspharma.com", color: "#0284C7" },
+              { name: "IPCA", domain: "ipca.com", color: "#0F766E" },
+              { name: "Cipla", domain: "cipla.com", color: "#DC2626" },
+              { name: "Himalaya", domain: "himalayawellness.com", color: "#16A34A" },
+              { name: "Dr. Reddy's", domain: "drreddys.com", color: "#1D4ED8" },
+              { name: "Cadila", domain: "cadilapharma.com", color: "#7C3AED" },
+              { name: "Zydus", domain: "zyduslife.com", color: "#0369A1" },
+              { name: "Mankind Pharma", domain: "mankindpharma.com", color: "#E11D48" },
+              { name: "Macleods", domain: "macleodspharma.com", color: "#0284C7" },
+              { name: "IPCA", domain: "ipca.com", color: "#0F766E" },
+              { name: "Cipla", domain: "cipla.com", color: "#DC2626" },
+              { name: "Himalaya", domain: "himalayawellness.com", color: "#16A34A" },
+              { name: "Dr. Reddy's", domain: "drreddys.com", color: "#1D4ED8" },
+              { name: "Cadila", domain: "cadilapharma.com", color: "#7C3AED" },
+              { name: "Zydus", domain: "zyduslife.com", color: "#0369A1" },
+            ].map((brand, i) => (
+              <BrandTile key={i} brand={brand} />
+            ))}
+          </div>
+        </div>
+
+        {/* Scrolling marquee row 2 — reverse */}
+        <div className="relative w-full overflow-hidden mt-4">
+          <div className="flex animate-marquee-reverse gap-8 w-max">
+            {[
+              { name: "P&G", domain: "pg.com", color: "#003DA5" },
+              { name: "GSK", domain: "gsk.com", color: "#F97316" },
+              { name: "USV", domain: "usvpvtltd.com", color: "#0D9488" },
+              { name: "Biological E", domain: "biologicale.com", color: "#7C2D12" },
+              { name: "Albert David", domain: "albertdavid.co.in", color: "#064E3B" },
+              { name: "Lupin", domain: "lupin.com", color: "#B45309" },
+              { name: "Win Medicare", domain: "winmedicare.com", color: "#6D28D9" },
+              { name: "East India", domain: "eastindiapharma.in", color: "#1E3A5F" },
+              { name: "P&G", domain: "pg.com", color: "#003DA5" },
+              { name: "GSK", domain: "gsk.com", color: "#F97316" },
+              { name: "USV", domain: "usvpvtltd.com", color: "#0D9488" },
+              { name: "Biological E", domain: "biologicale.com", color: "#7C2D12" },
+              { name: "Albert David", domain: "albertdavid.co.in", color: "#064E3B" },
+              { name: "Lupin", domain: "lupin.com", color: "#B45309" },
+              { name: "Win Medicare", domain: "winmedicare.com", color: "#6D28D9" },
+              { name: "East India", domain: "eastindiapharma.in", color: "#1E3A5F" },
+            ].map((brand, i) => (
+              <BrandTile key={i} brand={brand} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WhatsApp Quick Order Banner */}
       <section className="py-16 px-4 bg-[#075E54]">
         <div className="container mx-auto">
@@ -375,10 +463,10 @@ export default function Home() {
               <ul className="space-y-4">
                 {[
                   "WHO-GMP Certified Manufacturer Sourcing",
-                  "Strict Cold Chain & Temperature Monitoring",
-                  "Advanced Batch & Expiry Tracking System",
                   "Licensed Wholesale Drug Distribution",
-                  "Regular Internal & Third-Party Audits"
+                  "Regular Internal & Third-Party Audits",
+                  "Authentic & Verified Supply Chain",
+                  "Pan-State Distribution Network"
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <CheckCircle2 className="w-6 h-6 text-secondary shrink-0" />
@@ -598,7 +686,7 @@ export default function Home() {
             <div className="col-span-2">
               <div className="flex items-center gap-2 mb-4 text-white">
                 <ShieldCheck className="w-8 h-8 text-primary" />
-                <span className="font-bold text-xl tracking-tight">Rastogi Medical</span>
+                <span className="font-bold text-xl tracking-tight">Rastogi Medical Agency</span>
               </div>
               <p className="mb-4 max-w-sm">
                 A legacy of trust, reliability, and precision in pharmaceutical distribution. Supporting healthcare providers with the tools they need to save lives.
