@@ -54,7 +54,7 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
-const WHATSAPP_NUMBER = "919876543210";
+const WHATSAPP_NUMBER = "918931829236";
 const WHATSAPP_DEFAULT_MSG = encodeURIComponent(
   "Hello Rastogi Medical Agency,\n\nI would like to place an order / enquire about your products.\n\nName:\nOrganization:\nProduct Required:\nQuantity:"
 );
@@ -162,10 +162,17 @@ export default function Home() {
       <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-border">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-              <ShieldCheck className="text-white w-6 h-6" />
+            <div className="w-10 h-10 bg-[#16A34A] rounded-lg flex items-center justify-center">
+              <svg width="26" height="26" viewBox="0 0 44 44" fill="none">
+                <ellipse cx="16" cy="22" rx="10" ry="10" fill="white" />
+                <ellipse cx="28" cy="22" rx="10" ry="10" fill="white" opacity="0.55" />
+                <line x1="22" y1="12" x2="22" y2="32" stroke="#16A34A" strokeWidth="2.5" />
+              </svg>
             </div>
-            <div className="font-bold text-xl tracking-tight text-primary">Rastogi Medical Agency</div>
+            <div className="font-bold text-xl tracking-tight text-primary flex items-center gap-1">
+              <span>Rastogi Medical</span>
+              <span className="text-[#16A34A]">Agency</span>
+            </div>
           </div>
           <div className="hidden md:flex items-center gap-8 font-medium text-sm text-foreground/80">
             <a href="#about" className="hover:text-primary transition-colors">About Us</a>
@@ -193,13 +200,14 @@ export default function Home() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              Trusted by 500+ Healthcare Facilities
+              Serving Gonda Jurisdiction — Open to Scale
             </div>
-            <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1] mb-6">
+            <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1] mb-4">
               Ensuring the <span className="text-primary">Continuity</span> of Care.
             </h1>
+            <p className="text-xl font-semibold text-[#16A34A] mb-4">Your Trusted Pharmaceutical Partner</p>
             <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
-              Rastogi Medical Agency is the region's premier pharmaceutical distributor. We bridge the gap between world-class manufacturers and frontline healthcare providers with precision, compliance, and speed.
+              Rastogi Medical Agency is Gonda's trusted pharmaceutical distributor with over 42 years of service. We bridge the gap between world-class manufacturers and frontline healthcare providers with precision, compliance, and reliability.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="h-14 px-8 text-base shadow-lg shadow-primary/25" asChild>
@@ -228,8 +236,8 @@ export default function Home() {
                   <Truck className="w-8 h-8" />
                 </div>
                 <div>
-                  <div className="font-bold text-lg">Next-Day Delivery</div>
-                  <div className="text-white/80 text-sm">To all major medical centers in the state</div>
+                  <div className="font-bold text-lg">Reliable Local Delivery</div>
+                  <div className="text-white/80 text-sm">Serving Gonda & surrounding areas</div>
                 </div>
               </div>
             </div>
@@ -247,9 +255,9 @@ export default function Home() {
             className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/10"
           >
             {[
-              { value: "35+", label: "Years of Trust" },
+              { value: "42+", label: "Years of Trust" },
               { value: "10k+", label: "Products Cataloged" },
-              { value: "500+", label: "Active Partners" },
+              { value: "100+", label: "Active Clients" },
               { value: "100%", label: "Compliance Rate" },
             ].map((stat, i) => (
               <motion.div key={i} variants={staggerItem} className="text-center px-4">
@@ -499,8 +507,8 @@ export default function Home() {
                 </div>
                 <div className="bg-muted rounded-2xl p-6 aspect-square flex flex-col items-center justify-center text-center">
                   <Building2 className="w-12 h-12 text-primary mb-4" />
-                  <div className="font-bold">State-Wide</div>
-                  <div className="text-sm text-muted-foreground">Coverage</div>
+                  <div className="font-bold">Gonda</div>
+                  <div className="text-sm text-muted-foreground">Jurisdiction</div>
                 </div>
               </div>
             </motion.div>
@@ -526,8 +534,8 @@ export default function Home() {
                     <div>
                       <div className="font-semibold">Head Office</div>
                       <div className="text-primary-foreground/80 text-sm">
-                        123 Healthcare Avenue, Medical District<br />
-                        New Delhi, India 110001
+                        Rani Bazaar, Bargaon<br />
+                        Gonda, Uttar Pradesh — 271002
                       </div>
                     </div>
                   </div>
@@ -535,21 +543,21 @@ export default function Home() {
                     <Phone className="w-6 h-6 text-secondary shrink-0 mt-1" />
                     <div>
                       <div className="font-semibold">Phone</div>
-                      <div className="text-primary-foreground/80 text-sm">+91 98765 43210<br />+91 11 2345 6789</div>
+                      <div className="text-primary-foreground/80 text-sm">+91 89318 29236</div>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
                     <Mail className="w-6 h-6 text-secondary shrink-0 mt-1" />
                     <div>
                       <div className="font-semibold">Email</div>
-                      <div className="text-primary-foreground/80 text-sm">procurement@rastogimedical.in</div>
+                      <div className="text-primary-foreground/80 text-sm">anmol.rastog238@gmail.com</div>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
                     <SiWhatsapp className="w-6 h-6 text-[#25D366] shrink-0 mt-1" />
                     <div>
                       <div className="font-semibold">WhatsApp Orders</div>
-                      <div className="text-primary-foreground/80 text-sm mb-2">+91 98765 43210</div>
+                      <div className="text-primary-foreground/80 text-sm mb-2">+91 89318 29236</div>
                       <a
                         href={whatsappUrl}
                         target="_blank"
@@ -685,11 +693,21 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-8 mb-8 border-b border-white/10 pb-8 text-white/80">
             <div className="col-span-2">
               <div className="flex items-center gap-2 mb-4 text-white">
-                <ShieldCheck className="w-8 h-8 text-primary" />
-                <span className="font-bold text-xl tracking-tight">Rastogi Medical Agency</span>
+                <div className="w-9 h-9 bg-[#16A34A] rounded-lg flex items-center justify-center">
+                  <svg width="22" height="22" viewBox="0 0 44 44" fill="none">
+                    <ellipse cx="16" cy="22" rx="10" ry="10" fill="white" />
+                    <ellipse cx="28" cy="22" rx="10" ry="10" fill="white" opacity="0.55" />
+                    <line x1="22" y1="12" x2="22" y2="32" stroke="#16A34A" strokeWidth="2.5" />
+                  </svg>
+                </div>
+                <span className="font-bold text-xl tracking-tight">Rastogi Medical <span className="text-[#16A34A]">Agency</span></span>
               </div>
-              <p className="mb-4 max-w-sm">
-                A legacy of trust, reliability, and precision in pharmaceutical distribution. Supporting healthcare providers with the tools they need to save lives.
+              <p className="mb-2 max-w-sm">
+                42 years of trust, reliability, and precision in pharmaceutical distribution across Gonda, U.P. Supporting healthcare providers with the tools they need to save lives.
+              </p>
+              <p className="text-white/60 text-sm">
+                Rani Bazaar, Bargaon, Gonda, UP — 271002<br />
+                +91 89318 29236 · anmol.rastog238@gmail.com
               </p>
             </div>
             <div>
