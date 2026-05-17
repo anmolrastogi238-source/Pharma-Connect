@@ -1,14 +1,3 @@
 uploads = []
 generated = []
-
-[[outputs]]
-id = "dT-Q1JUF8LhQpTRttdzhH"
-uri = "file://artifacts/rastogi-medical/public/images/medicines.jpg"
-type = "image"
-title = "Stacks of generic medicine boxes in a pharmacy setting, professional medical supplies"
-
-[[outputs]]
-id = "t7hbPjIQjGMbAbe-f5bge"
-uri = "file://artifacts/rastogi-medical/public/images/warehouse.jpg"
-type = "image"
-title = "pharmaceutical distribution warehouse with shelves"
+outputs = []
