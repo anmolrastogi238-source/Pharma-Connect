@@ -2,12 +2,6 @@ uploads = []
 generated = []
 
 [[outputs]]
-id = "XLc75Gm2OObOZzbvJCJax"
-uri = "file://artifacts/rastogi-medical/public/images/doctor.jpg"
-type = "image"
-title = "Professional Indian doctor in a clinic setting, trustworthy, clean, healthcare"
-
-[[outputs]]
 id = "7uPPTBLzTXxv-DHtRMR-2"
 uri = "file://artifacts/rastogi-medical/public/images/surgical.jpg"
 type = "image"
