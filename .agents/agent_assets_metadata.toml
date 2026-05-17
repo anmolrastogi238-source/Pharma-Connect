@@ -2,12 +2,6 @@ uploads = []
 generated = []
 
 [[outputs]]
-id = "7uPPTBLzTXxv-DHtRMR-2"
-uri = "file://artifacts/rastogi-medical/public/images/surgical.jpg"
-type = "image"
-title = "Surgical equipment and medical supplies on a clean sterile background"
-
-[[outputs]]
 id = "dT-Q1JUF8LhQpTRttdzhH"
 uri = "file://artifacts/rastogi-medical/public/images/medicines.jpg"
 type = "image"
